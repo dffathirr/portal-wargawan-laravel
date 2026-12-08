@@ -1,4 +1,4 @@
-﻿<!-- Start Rightsidebar -->
+<!-- Start Rightsidebar -->
 <div class="sidebar offcanvas offcanvas-end" tabindex="-1" id="sidebar-canvas" aria-labelledby="offcanvasRightLabel">
     <div class="offcanvas-header border-bottom bg-light">
         <h6 class="offcanvas-title text-default" id="offcanvasRightLabel22">NOTIFICATIONS</h6>

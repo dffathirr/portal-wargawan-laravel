@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr" data-nav-layout="vertical" data-theme-mode="light" data-header-styles="light" data-menu-styles="light" data-toggled="close">
 
 <head>
@@ -42,3 +42,19 @@
 
     <!-- Choices Css -->
     <link rel="stylesheet" href="{{ asset('assets/admin/libs/choices.js/public/assets/styles/choices.min.css') }}">
+
+    <!-- Admin Layout Spacing Overrides -->
+    <style>
+        .page {
+            justify-content: flex-start;
+        }
+        .breadcrumb-header {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        .main-content-title {
+            line-height: 1.3;
+            margin-bottom: 0;
+        }
+    </style>
