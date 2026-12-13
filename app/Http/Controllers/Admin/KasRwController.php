@@ -68,7 +68,7 @@ class KasRwController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validateKas($request);
-        $validated['created_by'] = null;
+        $validated['created_by'] = auth()->id();
 
         KasWarga::create($validated);
 

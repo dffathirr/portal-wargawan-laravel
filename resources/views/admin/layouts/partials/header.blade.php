@@ -547,22 +547,24 @@
                 <a href="#" class="header-link dropdown-toggle" id="mainHeaderProfile" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                     <div class="d-flex align-items-center">
                         <div class="me-sm-2 me-0">
-                            <img src="{{ asset('assets/admin/images/faces/2.jpg') }}" alt="img" width="32" height="32" class="rounded-circle">
+                            <img src="{{ asset('assets/admin/images/faces/2.jpg') }}" alt="Foto profil" width="32" height="32" class="rounded-circle">
                         </div>
                         <div class="d-xl-block d-none">
-                            <p class="fw-semibold mb-0 lh-1">Ashton Cox</p>
-                            <span class="op-7 fw-normal d-block fs-11">Web Developer</span>
+                            <p class="fw-semibold mb-0 lh-1">{{ auth()->user()?->username ?? 'Admin' }}</p>
+                            <span class="op-7 fw-normal d-block fs-11">{{ ucfirst(auth()->user()?->role ?? 'admin') }}</span>
                         </div>
                     </div>
                 </a>
                 <!-- End::header-link|dropdown-toggle -->
                 <ul class="main-header-dropdown dropdown-menu pt-0 overflow-hidden header-profile-dropdown dropdown-menu-end" aria-labelledby="mainHeaderProfile">
-                    <li><a class="dropdown-item d-flex border-bottom" href="profile.html"><i class="far fa-user-circle fs-16 me-2 op-7"></i>Profile</a></li>
-                    <li><a class="dropdown-item d-flex border-bottom" href="chat.html"><i class="far fa-smile fs-16 me-2 op-7"></i>Chat</a></li>
-                    <li><a class="dropdown-item d-flex border-bottom" href="mail.html"><i class="far fa-envelope  fs-16 me-2 op-7"></i>Inbox <span class="badge bg-success-transparent ms-auto">25</span></a></li>
-                    <li><a class="dropdown-item d-flex border-bottom border-block-end" href="chat.html"><i class="far fa-comment-dots fs-16 me-2 op-7"></i>Messages</a></li>
-                    <li><a class="dropdown-item d-flex border-bottom" href="mail-settings.html"><i class="far fa-sun fs-16 me-2 op-7"></i>Settings</a></li>
-                    <li><a class="dropdown-item d-flex" href="{{ route('admin.login') }}"><i class="far fa-arrow-alt-circle-left fs-16 me-2 op-7"></i>Sign Out</a></li>
+                    <li>
+                        <form method="POST" action="{{ route('admin.logout') }}">
+                            @csrf
+                            <button type="submit" class="dropdown-item d-flex align-items-center text-danger">
+                                <i class="fe fe-log-out fs-16 me-2" aria-hidden="true"></i>Keluar
+                            </button>
+                        </form>
+                    </li>
                 </ul>
             </div>  
             <!-- End::header-element -->

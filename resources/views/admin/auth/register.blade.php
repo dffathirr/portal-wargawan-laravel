@@ -3,40 +3,68 @@
 @section('title', 'Daftar Akun Admin')
 
 @section('content')
-    <div class="main-signup-header">
-        <h1 class="fs-24 fw-semibold mb-1 text-dark">Buat Akun Pengurus</h1>
-        <p class="text-muted mb-4">Lengkapi data di bawah ini untuk mendaftarkan akun admin baru.</p>
+    <div>
+        <h1 class="fs-24 fw-semibold mb-1">Buat Akun Pengurus</h1>
+        <p class="text-muted fs-14 mb-4">Lengkapi data berikut untuk mendaftarkan akun admin baru.</p>
 
-        <div id="register-alert" class="alert d-none" role="alert"></div>
+        <form method="POST" action="{{ route('admin.register.submit') }}" id="form-admin-register" novalidate>
+            @csrf
 
-        <form id="form-admin-register" novalidate>
-            <div class="form-group mb-3">
-                <label for="register-name" class="form-label">Nama Lengkap</label>
-                <input type="text" id="register-name" name="name" class="form-control" placeholder="Masukkan nama lengkap" autocomplete="name" required>
-                <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
-            </div>
-
-            <div class="form-group mb-3">
-                <label for="register-email" class="form-label">Email</label>
-                <input type="email" id="register-email" name="email" class="form-control" placeholder="nama@contoh.id" autocomplete="email" required>
-                <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
-            </div>
-
-            <div class="form-group mb-3">
-                <label for="register-password" class="form-label">Kata Sandi</label>
-                <div class="input-group">
-                    <input type="password" id="register-password" name="password" class="form-control" placeholder="Minimal 6 karakter" minlength="6" autocomplete="new-password" required>
-                    <button class="btn btn-light border toggle-password" type="button" data-target="register-password" aria-label="Tampilkan kata sandi" aria-pressed="false">
-                        <i class="fe fe-eye" aria-hidden="true"></i>
-                    </button>
-                    <div class="invalid-feedback">Kata sandi minimal 6 karakter.</div>
+            <div class="mb-3">
+                <label for="register-username" class="form-label">Username <span class="text-danger" aria-hidden="true">*</span></label>
+                <input type="text"
+                    id="register-username"
+                    name="username"
+                    class="form-control @error('username') is-invalid @enderror"
+                    value="{{ old('username') }}"
+                    placeholder="Contoh: pengurus_rw05"
+                    maxlength="50"
+                    autocomplete="username"
+                    required
+                    autofocus>
+                <div class="invalid-feedback">
+                    @error('username')
+                        {{ $message }}
+                    @else
+                        Username wajib diisi (huruf, angka, garis bawah, atau tanda hubung).
+                    @enderror
                 </div>
             </div>
 
-            <div class="form-group mb-4">
-                <label for="register-password-confirmation" class="form-label">Konfirmasi Kata Sandi</label>
+            <div class="mb-3">
+                <label for="register-password" class="form-label">Kata Sandi <span class="text-danger" aria-hidden="true">*</span></label>
                 <div class="input-group">
-                    <input type="password" id="register-password-confirmation" name="password_confirmation" class="form-control" placeholder="Ulangi kata sandi" autocomplete="new-password" required>
+                    <input type="password"
+                        id="register-password"
+                        name="password"
+                        class="form-control @error('password') is-invalid @enderror"
+                        placeholder="Minimal 6 karakter"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+                    <button class="btn btn-light border toggle-password" type="button" data-target="register-password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                        <i class="fe fe-eye" aria-hidden="true"></i>
+                    </button>
+                    <div class="invalid-feedback">
+                        @error('password')
+                            {{ $message }}
+                        @else
+                            Kata sandi minimal 6 karakter.
+                        @enderror
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="register-password-confirmation" class="form-label">Konfirmasi Kata Sandi <span class="text-danger" aria-hidden="true">*</span></label>
+                <div class="input-group">
+                    <input type="password"
+                        id="register-password-confirmation"
+                        name="password_confirmation"
+                        class="form-control"
+                        placeholder="Ulangi kata sandi"
+                        autocomplete="new-password"
+                        required>
                     <button class="btn btn-light border toggle-password" type="button" data-target="register-password-confirmation" aria-label="Tampilkan konfirmasi kata sandi" aria-pressed="false">
                         <i class="fe fe-eye" aria-hidden="true"></i>
                     </button>
@@ -49,10 +77,10 @@
             </button>
         </form>
 
-        <div class="main-signup-footer mt-4 text-center">
-            <p class="mb-0 text-muted">
+        <div class="mt-4 text-center">
+            <p class="mb-0 text-muted fs-14">
                 Sudah punya akun pengurus?
-                <a href="{{ route('admin.login') }}" class="text-primary fw-semibold">Masuk di sini</a>
+                <a href="{{ route('admin.login') }}" class="text-primary fw-semibold text-decoration-none">Masuk di sini</a>
             </p>
         </div>
     </div>
@@ -62,7 +90,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('form-admin-register');
-    var alertBox = document.getElementById('register-alert');
     var passwordInput = document.getElementById('register-password');
     var confirmInput = document.getElementById('register-password-confirmation');
     var submitBtn = document.getElementById('btn-submit-register');
@@ -91,23 +118,18 @@ document.addEventListener('DOMContentLoaded', function () {
     confirmInput.addEventListener('input', syncPasswordMatch);
 
     form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        alertBox.className = 'alert d-none';
         syncPasswordMatch();
 
         if (!form.checkValidity()) {
+            e.preventDefault();
             form.classList.add('was-validated');
+            var firstInvalid = form.querySelector(':invalid');
+            if (firstInvalid) firstInvalid.focus();
             return;
         }
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Mendaftarkan...';
-        alertBox.className = 'alert alert-success';
-        alertBox.textContent = 'Simulasi pendaftaran berhasil. Mengalihkan ke halaman masuk...';
-
-        setTimeout(function () {
-            window.location.href = "{{ route('admin.login') }}";
-        }, 900);
     });
 });
 </script>
