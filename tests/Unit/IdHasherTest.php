@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Models\KasWarga;
 use App\Models\Keluarga;
 use App\Models\Warga;
 use App\Support\IdHasher;
@@ -64,5 +65,19 @@ class IdHasherTest extends TestCase
         $this->assertStringNotContainsString('/24', $showUrl);
         $this->assertStringEndsWith('/admin/warga/' . $keluargaHash . '/anggota/' . $wargaHash, $updateAnggotaUrl);
         $this->assertStringNotContainsString('/105', $updateAnggotaUrl);
+    }
+
+    public function test_route_generation_uses_hashed_keys_for_kas_warga(): void
+    {
+        $kasWarga = (new KasWarga())->forceFill(['id' => 17]);
+        $kasHash = IdHasher::encode(17, 'kas_warga');
+
+        $updateUrl = route('admin.kas-rw.update', $kasWarga);
+        $destroyUrl = route('admin.kas-rw.destroy', $kasWarga);
+
+        $this->assertStringEndsWith('/admin/kas-rw/' . $kasHash, $updateUrl);
+        $this->assertStringEndsWith('/admin/kas-rw/' . $kasHash, $destroyUrl);
+        $this->assertStringNotContainsString('/17', $updateUrl);
+        $this->assertNull(IdHasher::decode('17', 'kas_warga'));
     }
 }

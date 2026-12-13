@@ -3,10 +3,10 @@
 @section('title', 'Data Warga')
 
 @section('content')
-    <div class="breadcrumb-header justify-content-between">
-        <div class="left-content">
+    <div class="breadcrumb-header justify-content-start">
+        {{-- <div class="left-content">
             <h1 class="main-content-title mb-0 fs-20">Data Warga</h1>
-        </div>
+        </div> --}}
         <div class="justify-content-center">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item fs-15"><a href="{{ route('admin.dashboard') }}">Beranda</a></li>

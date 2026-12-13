@@ -20,6 +20,11 @@ class Lokasi extends Model
         return $this->hasMany(Keluarga::class, 'lokasi_id');
     }
 
+    public function kasWarga(): HasMany
+    {
+        return $this->hasMany(KasWarga::class, 'lokasi_id');
+    }
+
     public function getLabelAttribute(): string
     {
         return "RT {$this->rt} / RW {$this->rw} - {$this->dusun}";
