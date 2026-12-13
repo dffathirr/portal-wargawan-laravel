@@ -4,7 +4,7 @@
     <!-- Start::main-sidebar-header -->
     <div class="main-sidebar-header">
         <a href="{{ route('admin.dashboard') }}" class="header-logo">
-            <img src="{{ asset('assets/admin/images/brand-logos/desktop-logo.png') }}" alt="Logo Admin Portal Wargawan" class="desktop-logo">
+            <img src="{{ asset('/assets/img/wargawan-icon-2.png') }}" alt="Logo Admin Portal Wargawan" class="desktop-logo">
             <img src="{{ asset('assets/admin/images/brand-logos/toggle-logo.png') }}" alt="Logo Admin Portal Wargawan" class="toggle-logo">
             <img src="{{ asset('assets/admin/images/brand-logos/desktop-dark.png') }}" alt="Logo Admin Portal Wargawan" class="desktop-dark">
             <img src="{{ asset('assets/admin/images/brand-logos/toggle-dark.png') }}" alt="Logo Admin Portal Wargawan" class="toggle-dark">
@@ -26,7 +26,7 @@
             </div>
             <ul class="main-menu">
                 <!-- Start::slide__category -->
-                <li class="slide__category"><span class="category-name">Menu Utama</span></li>
+                {{-- <li class="slide__category"><span class="category-name">Menu Utama</span></li> --}}
                 <!-- End::slide__category -->
 
                 <!-- Start::slide -->

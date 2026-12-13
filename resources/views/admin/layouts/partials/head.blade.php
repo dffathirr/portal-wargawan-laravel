@@ -13,7 +13,7 @@
 	<meta name="keywords" content="admin,admin dashboard,admin panel,admin template,bootstrap,clean,dashboard,flat,jquery,modern,responsive,premium admin templates,responsive admin,ui,ui kit.">
     
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('assets/admin/images/brand-logos/favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('assets/img/wargawan-icon-1.png') }}" type="image/png">
     
     <!-- Choices JS -->
     <script src="{{ asset('assets/admin/libs/choices.js/public/assets/scripts/choices.min.js') }}"></script>
@@ -55,6 +55,9 @@
         }
         .main-content-title {
             line-height: 1.3;
+            margin-bottom: 0;
+        }
+        .pagination {
             margin-bottom: 0;
         }
     </style>

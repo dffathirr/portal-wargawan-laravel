@@ -26,6 +26,7 @@
     </div>
 
     @include('admin.layouts.partials.scripts')
+    @include('admin.layouts.partials.toast')
 
     @stack('scripts')
 
